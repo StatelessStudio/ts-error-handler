@@ -7,7 +7,7 @@ Follow the [Setup Guide](./setup.md) to set-up your project.
 ## Development
 
 - Follow the [Contributing Guide](../../CONTRIBUTING.md).
-- Run `npm run dev`
+- Run `npm run dev`to run in watch-mode.
 
 ## Code Analysis, Linting & Formatting
 
