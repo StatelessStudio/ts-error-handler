@@ -27,5 +27,9 @@
 		"prettier-plugin-brace-style": "^0.10.1",
 		"tsc-alias": "^1.9.2",
 		"typescript": "^5.9.3"
-	}
+	},
+	"repository": {
+		"url": "https://github.com/{{ remrg:var organization }}/{{ remrg:var project-name }}"
+	},
+	"keywords": []
 }
