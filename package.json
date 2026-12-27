@@ -8,7 +8,7 @@
 		"build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
 		"dev": "tsc -p tsconfig.json --watch",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"lint": "eslint . --fix && prettier --write .",
+		"lint": "eslint . --fix && prettier --write . --log-level warn",
 		"lint:check": "prettier --check . && eslint .",
 		"test": "npm run lint && npm run typecheck && npm run test:run",
 		"test:ci": "npm run lint:check && npm run typecheck && npm run test:run",
@@ -33,5 +33,9 @@
 		"tsc-alias": "^1.9.2",
 		"typescript": "^5.9.3",
 		"vitest": "^4.1.2"
-	}
+	},
+	"repository": {
+		"url": "https://github.com/{{ remrg:var organization }}/{{ remrg:var project-name }}"
+	},
+	"keywords": []
 }
