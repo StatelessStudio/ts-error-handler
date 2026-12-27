@@ -9,7 +9,7 @@
 		"dev": "vite",
 		"preview": "vite preview",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"lint": "eslint . --fix && prettier --write .",
+		"lint": "eslint . --fix && prettier --write . --log-level warn",
 		"lint:check": "prettier --check . && eslint .",
 		"test": "npm run lint && npm run typecheck"
 	},
@@ -27,8 +27,13 @@
 		"globals": "^17.6.0",
 		"prettier": "^3.8.1",
 		"prettier-plugin-brace-style": "^0.10.1",
+		"tsc-alias": "^1.9.2",
 		"terser": "^5.46.1",
 		"typescript": "^5.9.3",
 		"vite": "^8.0.9"
-	}
+	},
+	"repository": {
+		"url": "https://github.com/{{ remrg:var organization }}/{{ remrg:var project-name }}"
+	},
+	"keywords": []
 }
