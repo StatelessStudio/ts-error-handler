@@ -1,7 +1,0 @@
-language: node_js
-node_js:
-  - 16
-install:
-  - npm install --ignore-scripts
-after_success:
-	- npm run coveralls

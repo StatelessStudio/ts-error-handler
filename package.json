@@ -1,67 +1,73 @@
 {
 	"name": "ts-error-handler",
 	"version": "1.0.2",
-	"ts-project-version": "2.0.0",
 	"description": "Typescript Error Handling & Source Mapping",
-	"private": "true",
+	"author": "stateless-studio",
+	"license": "MIT",
+	"type": "module",
 	"scripts": {
-		"start": "npm run dev",
-		"dev": "npm run lint && ts-node src/index.ts",
-		"watch": "nodemon .",
-		"test": "npm run build:dev:clean && npm run coverage",
-		"clean": "rm -rf dist",
-		"build:dev": "npm run lint && npm run preprocess && npm run compile && npm run postprocess",
-		"build:dev:clean": "npm run clean && npm run build:dev",
-		"build:prod": "npm run preprocess prod && npm run lint:prod && npm run compile && npm run postprocess prod",
-		"build:prod:clean": "npm run clean && npm run build:prod",
-		"compile": "tsc",
-		"preprocess": "",
-		"postprocess": "",
-		"doc": "typedoc --out docs src",
-		"lint": "eslint . --ext .ts --fix",
-		"lint:prod": "eslint . --ext .ts --fix --config=.eslintrc.prod.json",
-		"coverage": "nyc npm run coverage-test",
-		"coverage-test": "jasmine --config=jasmine.json",
-		"coveralls": "cat ./coverage/lcov.info | coveralls",
-		"admin:example": "ts-node script/example"
+		"build": "vite build",
+		"dev": "vite build --watch",
+		"prepare": "npm run build",
+		"preview": "vite preview",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"lint": "eslint . --fix && prettier --write . --log-level warn",
+		"lint:check": "prettier --check . && eslint .",
+		"test": "npm run lint && npm run typecheck && npm run test:run",
+		"test:ci": "npm run lint:check && npm run typecheck && npm run test:run",
+		"test:dev": "vitest --ui --coverage",
+		"test:run": "vitest run --coverage"
+	},
+	"engines": {
+		"node": ">=22.0.0",
+		"npm": ">=10.8.2"
 	},
 	"dependencies": {
 		"source-map-support": "^0.5.21"
 	},
 	"devDependencies": {
-		"@istanbuljs/nyc-config-typescript": "^1.0.2",
-		"@types/jasmine": "^3.10.3",
-		"@types/node": "^16.11.21",
-		"@typescript-eslint/eslint-plugin": "^5.10.0",
-		"@typescript-eslint/parser": "^5.10.0",
-		"coveralls": "^3.1.1",
-		"eslint": "^8.7.0",
-		"jasmine": "^4.0.2",
-		"nodemon": "^2.0.15",
-		"nyc": "^15.1.0",
-		"ts-node": "^10.4.0",
-		"ts-packager": "^1.0.1",
-		"typedoc": "^0.22.11",
-		"typescript": "^4.5.5"
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^22.19.17",
+		"@types/source-map-support": "^0.5.10",
+		"@typescript-eslint/eslint-plugin": "^8.57.2",
+		"@typescript-eslint/parser": "^8.57.2",
+		"@vitest/coverage-v8": "^4.1.2",
+		"@vitest/ui": "^4.1.2",
+		"eslint": "^10.1.0",
+		"fast-glob": "^3.3.3",
+		"globals": "^17.6.0",
+		"prettier": "^3.8.1",
+		"prettier-plugin-brace-style": "^0.10.1",
+		"terser": "^5.46.1",
+		"tsc-alias": "^1.9.2",
+		"typescript": "^5.9.3",
+		"vite": "^8.0.9",
+		"vite-plugin-dts": "^4.5.4",
+		"vitest": "^4.1.2"
 	},
 	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/StatelessStudio/ts-error-handler.git"
+		"url": "https://github.com/stateless-studio/ts-error-handler"
 	},
-	"author": "stateless-studio",
-	"license": "MIT",
-	"bugs": {
-		"url": "https://github.com/StatelessStudio/ts-error-handler/issues"
+	"keywords": [],
+	"main": "./dist/src/index.cjs",
+	"module": "./dist/src/index.mjs",
+	"types": "./dist/src/index.d.ts",
+	"exports": {
+		"./package.json": "./package.json",
+		".": {
+			"types": "./dist/src/index.d.ts",
+			"import": "./dist/src/index.mjs",
+			"require": "./dist/src/index.cjs",
+			"default": "./dist/src/index.mjs"
+		},
+		"./*": {
+			"types": "./dist/src/*/index.d.ts",
+			"import": "./dist/src/*/index.mjs",
+			"require": "./dist/src/*/index.cjs",
+			"default": "./dist/src/*/index.mjs"
+		}
 	},
-	"homepage": "https://github.com/StatelessStudio/ts-error-handler#readme",
-	"keywords": [
-		"error",
-		"handler",
-		"source-map",
-		"source",
-		"map",
-		"stack",
-		"trace",
-		"just my code"
+	"files": [
+		"dist"
 	]
 }
