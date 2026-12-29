@@ -2,7 +2,6 @@
  * Source map support
  */
 if (!process[Symbol.for('ts-node.register.instance')]) {
-	// eslint-disable-next-line @typescript-eslint/no-var-requires
 	require('source-map-support').install({
 		environment: 'node'
 	});
@@ -15,22 +14,22 @@ import { HandlerFunction } from './handler-function';
  */
 export interface ErrorHandlerOptions {
 	// Stack trace line-limit
-	traceLimit: number,
+	traceLimit: number;
 
 	// Ignore node_modules and node internals?
-	justMyCode: boolean,
+	justMyCode: boolean;
 
 	// Ignore node_modules (justMyCode must be true)
-	justMyCodeIncludeNodeModules: boolean,
+	justMyCodeIncludeNodeModules: boolean;
 
 	// Ignore node internals? (justMyCode must be true)
-	justMyCodeIncludeInternals: boolean,
+	justMyCodeIncludeInternals: boolean;
 
 	// Ignore javascript & compiled files?
-	includeJsFiles: boolean,
+	includeJsFiles: boolean;
 
 	// Error handler
-	handler?: HandlerFunction,
+	handler?: HandlerFunction;
 }
 
 /**
@@ -73,24 +72,17 @@ export function setupErrorHandling(options: Partial<ErrorHandlerOptions>) {
 		Error.prepareStackTrace = (err, traces) => {
 			return nativePrepareStackTrace(err, traces)
 				.split('\n')
-				.filter(line => {
+				.filter((line) => {
 					return (
 						line &&
-						(
-							options.includeJsFiles ||
-							!line.includes('.js')
-						) &&
-						(
-							options.justMyCodeIncludeNodeModules ||
-							!line.includes('node_modules')
-						) &&
-						(
-							options.justMyCodeIncludeInternals ||
-							!/internal\/[a-zA-Z]+/.test(line)
-						)
+						(options.includeJsFiles || !line.includes('.js')) &&
+						(options.justMyCodeIncludeNodeModules ||
+							!line.includes('node_modules')) &&
+						(options.justMyCodeIncludeInternals ||
+							!/internal\/[a-zA-Z]+/.test(line))
 					);
 				})
-				.map(line => line.replace('Object.<anonymous> ', ''))
+				.map((line) => line.replace('Object.<anonymous> ', ''))
 				.join('\n');
 		};
 	}

@@ -23,7 +23,7 @@ import { setupErrorHandling } from 'ts-error-handler';
 setupErrorHandling({
 	justMyCode: true,
 	handler: (e) => console.error('Error!', e)
-})
+});
 
 // Example:
 throw new Error('Help!');
@@ -56,7 +56,6 @@ bootstrap({
 
 ## Options
 
-
 **traceLimit**
 
 Set how long the stack trace is, in lines. Default is 100
@@ -75,4 +74,14 @@ Set to true to show node-internals in stack traces when justMyCode is on
 
 **handler**
 
-Global error handler for uncaught exceptions/promise-rejections. Default is `console.error`
+# Global error handler for uncaught exceptions/promise-rejections. Default is `console.error`
+
+## Contributing
+
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE.md).
