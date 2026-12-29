@@ -8,6 +8,10 @@ export function getStackTrace(): string {
 		throw new Error();
 	}
 	catch (e) {
-		return e.stack;
+		if (e instanceof Error && e.stack) {
+			return e.stack;
+		}
+
+		throw e;
 	}
 }

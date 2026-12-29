@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { setupErrorHandling } from '../../src';
 
 import { getStackTrace } from '../util/get-stack-trace';
