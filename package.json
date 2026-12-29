@@ -28,6 +28,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^22.19.17",
+		"@types/source-map-support": "^0.5.10",
 		"@typescript-eslint/eslint-plugin": "^8.57.2",
 		"@typescript-eslint/parser": "^8.57.2",
 		"@vitest/coverage-v8": "^4.1.2",
@@ -37,8 +38,8 @@
 		"globals": "^17.6.0",
 		"prettier": "^3.8.1",
 		"prettier-plugin-brace-style": "^0.10.1",
-		"tsc-alias": "^1.9.2",
 		"terser": "^5.46.1",
+		"tsc-alias": "^1.9.2",
 		"typescript": "^5.9.3",
 		"vite": "^8.0.9",
 		"vite-plugin-dts": "^4.5.4",

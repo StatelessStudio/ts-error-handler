@@ -22,7 +22,7 @@ import { setupErrorHandling } from 'ts-error-handler';
 // Setup error handling options
 setupErrorHandling({
 	justMyCode: true,
-	handler: (e) => console.error('Error!', e)
+	handler: (e) => console.error('Error!', e),
 });
 
 // Example:
@@ -43,14 +43,14 @@ function errorHandler(e: Error): void {
 
 // Setup error handling
 setupErrorHandling({
-	handler: errorHandler
+	handler: errorHandler,
 });
 
 // Pass handler from ts-error-handler to bootstrap()
 bootstrap({
 	register: register,
 	run: main,
-	errorHandler: errorHandler
+	errorHandler: errorHandler,
 });
 ```
 

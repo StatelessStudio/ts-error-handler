@@ -1,13 +1,14 @@
+import sourceMapSupport from 'source-map-support';
+import type { HandlerFunction } from './handler-function';
+
 /**
  * Source map support
  */
-if (!process[Symbol.for('ts-node.register.instance')]) {
-	require('source-map-support').install({
-		environment: 'node'
+if (!Reflect.get(process, Symbol.for('ts-node.register.instance'))) {
+	sourceMapSupport.install({
+		environment: 'node',
 	});
 }
-
-import { HandlerFunction } from './handler-function';
 
 /**
  * Options for setupErrorHandling
@@ -35,7 +36,7 @@ export interface ErrorHandlerOptions {
 /**
  * Default options
  */
-export const defaultOptions: ErrorHandlerOptions = {
+export const defaultOptions: Required<ErrorHandlerOptions> = {
 	traceLimit: 100,
 	justMyCode: true,
 	justMyCodeIncludeNodeModules: false,
@@ -43,7 +44,7 @@ export const defaultOptions: ErrorHandlerOptions = {
 	includeJsFiles: false,
 
 	// eslint-disable-next-line no-console
-	handler: console.error
+	handler: console.error,
 };
 
 /**
@@ -52,34 +53,41 @@ export const defaultOptions: ErrorHandlerOptions = {
  * @param options Options
  */
 export function setupErrorHandling(options: Partial<ErrorHandlerOptions>) {
-	options = { ...defaultOptions, ...options };
+	const {
+		traceLimit = defaultOptions.traceLimit,
+		justMyCode = defaultOptions.justMyCode,
+		justMyCodeIncludeNodeModules:
+			includeNodeModules = defaultOptions.justMyCodeIncludeNodeModules,
+		justMyCodeIncludeInternals:
+			includeInternals = defaultOptions.justMyCodeIncludeInternals,
+		includeJsFiles = defaultOptions.includeJsFiles,
+		handler = defaultOptions.handler,
+	} = options;
 
 	/**
 	 * Register global handler for uncaught errors
 	 */
-	process.on('uncaughtException', options.handler);
-	process.on('unhandledRejection', options.handler);
+	process.on('uncaughtException', handler);
+	process.on('unhandledRejection', handler);
 
 	/**
 	 * Stack traces
 	 */
 	// Set trace limit
-	Error.stackTraceLimit = options.traceLimit;
+	Error.stackTraceLimit = traceLimit;
 
 	// Set traces to "Just My Code"
-	if (options.justMyCode) {
+	if (justMyCode) {
 		const nativePrepareStackTrace = Error.prepareStackTrace;
 		Error.prepareStackTrace = (err, traces) => {
-			return nativePrepareStackTrace(err, traces)
+			return String(nativePrepareStackTrace(err, traces))
 				.split('\n')
 				.filter((line) => {
 					return (
 						line &&
-						(options.includeJsFiles || !line.includes('.js')) &&
-						(options.justMyCodeIncludeNodeModules ||
-							!line.includes('node_modules')) &&
-						(options.justMyCodeIncludeInternals ||
-							!/internal\/[a-zA-Z]+/.test(line))
+						(includeJsFiles || !line.includes('.js')) &&
+						(includeNodeModules || !line.includes('node_modules')) &&
+						(includeInternals || !/internal\/[a-zA-Z]+/.test(line))
 					);
 				})
 				.map((line) => line.replace('Object.<anonymous> ', ''))
